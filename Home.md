@@ -56,6 +56,16 @@ Isso iniciará a coleta de dados dos sites configurados.
              self.name_selector = 'h1.ui-pdp-title'
              self.price_selector = 'meta[itemprop="price"]'
      ```
+1. **Amazon**
+   - **URL:** [https://www.amazon.com.br/](https://www.amazon.com.br/)
+   - **Regras Atuais:**
+     ```python
+     class AmazonRules:
+         def __init__(self):
+             self.name_selector = '#productTitle'
+             self.price_selector = '.a-offscreen'
+     ```
+
 
 ### Sites em Desenvolvimento
 1. **Netshoes**
