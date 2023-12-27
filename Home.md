@@ -15,6 +15,9 @@ Antes de começar a trabalhar no projeto, é necessário configurar o ambiente d
 
 + Abra o seu terminal
 + Faça o download do repositório com o comando:
+## ⚙️ Utilização
++ Abra o seu terminal
++ Faça o download do repositório com o comando:
 ```
 git clone https://github.com/OwlGuilherme/CrowCrawler
 ```
@@ -29,6 +32,9 @@ python -m venv scrapper-env && source scrapper-env/bin/activate
 + Instale as dependências do projeto:
 ```
 pip install -r requirements.txt
+```
++ Adicione, nos arquivos .json os links dos produtos, dos respectivos sites que deseja salvar.
+Caminho para os arquivos "./crowler/crowler/rules/*.json".
 ```
 
 ## Estrutura do Projeto
@@ -47,15 +53,6 @@ Isso iniciará a coleta de dados dos sites configurados.
 ## Sites
 
 ### Sites em Funcionamento
-1. **Mercado Livre**
-   - **URL:** [https://www.mercadolivre.com.br/](https://www.mercadolivre.com.br/)
-   - **Regras Atuais:**
-     ```python
-     class MercadoLivreRules:
-         def __init__(self):
-             self.name_selector = 'h1.ui-pdp-title'
-             self.price_selector = 'meta[itemprop="price"]'
-     ```
 1. **Amazon**
    - **URL:** [https://www.amazon.com.br/](https://www.amazon.com.br/)
    - **Regras Atuais:**
@@ -65,21 +62,29 @@ Isso iniciará a coleta de dados dos sites configurados.
              self.name_selector = '#productTitle'
              self.price_selector = '.a-offscreen'
      ```
+2. **Centauro**
+   - **URL:** [https://www.centauro.com.br/](https://www.centauro.com.br/)
+   - **Regras Atuais:**
+     ```python
+     class CentauroRules:
+         def __init__(self):
+             self.name_selector = '//h1[@data-testid="product-title"]/text()'
+             self.price_selector = '//p[@data-testid="price-current"]/text()'
+     ```
 
+3. **Declathon**
+   - **URL:** [https://www.Declathon.com.br/](https://www.Declathon.com.br/)
+   - **Regras Atuais:**
+     ```python
+     class DeclathonRules:
+         def __init__(self):
+             self.name_selector = '//h1[@class="desktop-body-regular-text1 text-restructure-primary mb-0"]/text()'
+             self.price_selector = '//h2[@class="desktop-heading-title5 text-restructure-primary"]/text()'
+     ```
 
 ### Sites em Desenvolvimento
 1. **Netshoes**
-
-### Sites Futuros
-1. **Ainda Não Definido**
-   - **URL:** [https://www.siteaindanadefinido.com/](https://www.siteaindanadefinido.com/)
-   - **Regras Previstas:**
-     ```python
-     class SiteFuturoRules:
-         def __init__(self):
-             self.name_selector = ''
-             self.price_selector = ''
-     ```
+2. **Mercadolivre**
 
 ## Como Adicionar Novos Sites
 Se você deseja adicionar um novo site ao CrowCrawler, siga estas etapas:
